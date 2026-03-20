@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arise and Shine School | Building the Next Generation of Leaders in Africa</title>
+  <meta name="description" content="Arise and Shine School in Taifa, Accra, Ghana. Pre-K through JHS 3. Building the next generation of leaders in Africa through entrepreneurial mindset, empathy, and global thinking." />
+  <meta name="keywords" content="Arise and Shine School, Taifa, Accra, Ghana, private school, basic education, leadership, STEM, endowment" />
+  <meta property="og:title" content="Arise and Shine School" />
+  <meta property="og:description" content="Building the Next Generation of Leaders in Africa. Pre-K to JHS 3 in Taifa, Accra." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: #1A1A1A; background: #FFF9F0; -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ─── CSS Variables ─── */
+    :root {
+      --forest: #005A3C;
+      --forest-deep: #003D28;
+      --forest-darkest: #002A1C;
+      --emerald: #00796B;
+      --gold: #D4A843;
+      --gold-light: #FBF5E6;
+      --cream: #FFF9F0;
+      --sand: #F5F0E8;
+      --dark: #1A1A1A;
+      --white: #FFFFFF;
+      --light: #F8FAF8;
+      --muted: #6B7B6E;
+      --section-padding: 100px 24px;
+      --max-width: 1200px;
+    }
+
+    /* ─── Animations ─── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes scaleIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+    @keyframes slideLeft { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+
+    .animate { opacity: 0; }
+    .animate.visible { animation: fadeUp 0.7s ease forwards; }
+    .animate-delay-1 { animation-delay: 0.1s; }
+    .animate-delay-2 { animation-delay: 0.2s; }
+    .animate-delay-3 { animation-delay: 0.3s; }
+    .animate-delay-4 { animation-delay: 0.4s; }
+    .animate-delay-5 { animation-delay: 0.5s; }
+
+    /* ─── Typography ─── */
+    .font-display { font-family: 'Playfair Display', serif; }
+    .font-body { font-family: 'DM Sans', sans-serif; }
+
+    /* ─── Navigation ─── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      transition: all 0.4s ease;
+    }
+    .navbar.scrolled {
+      background: rgba(0, 90, 60, 0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 168, 67, 0.3);
+    }
+    .nav-inner {
+      max-width: var(--max-width); margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 80px; transition: height 0.3s ease;
+    }
+    .navbar.scrolled .nav-inner { height: 64px; }
+    .nav-brand { display: flex; align-items: center; gap: 12; cursor: pointer; }
+    .nav-brand-icon {
+      width: 42px; height: 42px; border-radius: 50%; background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-weight: 700; font-size: 18px; color: var(--forest);
+    }
+    .nav-brand-text h2 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 16px; color: #fff; letter-spacing: 0.5px; line-height: 1.15; }
+    .nav-brand-text span { font-size: 10px; color: rgba(255,255,255,0.7); letter-spacing: 2px; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 6; }
+    .nav-links a {
+      background: transparent; border: none; color: #fff; padding: 8px 16px;
+      border-radius: 24px; font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: background 0.2s; letter-spacing: 0.3px;
+    }
+    .nav-links a:hover, .nav-links a.active { background: rgba(212,168,67,0.2); }
+    .nav-cta {
+      background: var(--gold) !important; color: var(--forest) !important;
+      padding: 10px 24px !important; font-weight: 700 !important; margin-left: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,168,67,0.4); }
+    .nav-mobile-toggle {
+      display: none; background: none; border: none; color: #fff;
+      font-size: 28px; cursor: pointer; padding: 8px;
+    }
+    .nav-mobile-menu {
+      display: none; background: rgba(0, 90, 60, 0.98);
+      padding: 8px 24px 24px; flex-direction: column;
+    }
+    .nav-mobile-menu.open { display: flex; }
+    .nav-mobile-menu a {
+      color: #fff; padding: 14px 0; font-size: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* ─── Hero ─── */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden;
+      background: linear-gradient(165deg, var(--forest) 0%, var(--forest-deep) 50%, var(--forest-darkest) 100%);
+    }
+    .hero-glow-1 {
+      position: absolute; top: -120px; right: -120px; width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,168,67,0.12) 0%, transparent 70%);
+    }
+    .hero-glow-2 {
+      position: absolute; bottom: -80px; left: -80px; width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,168,67,0.08) 0%, transparent 70%);
+    }
+    .hero-stars { position: absolute; inset: 0; overflow: hidden; }
+    .hero-star {
+      position: absolute; width: 3px; height: 3px; border-radius: 50%;
+      background: rgba(212,168,67,0.3); animation: fadeIn 1s ease forwards; opacity: 0;
+    }
+    .hero-inner {
+      max-width: var(--max-width); margin: 0 auto; padding: 120px 24px 80px;
+      display: flex; align-items: center; gap: 60; width: 100%; position: relative; z-index: 2;
+    }
+    .hero-content { flex: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8;
+      background: rgba(212,168,67,0.15); border: 1px solid rgba(212,168,67,0.3);
+      border-radius: 24px; padding: 6px 16px; margin-bottom: 28;
+      font-size: 12px; font-weight: 600; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase;
+      animation: fadeUp 0.6s ease 0.2s both;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif; font-weight: 800; color: #fff;
+      font-size: clamp(36px, 5.5vw, 64px); line-height: 1.1; margin-bottom: 24px;
+      animation: fadeUp 0.6s ease 0.3s both;
+    }
+    .hero h1 em { color: var(--gold); font-style: italic; }
+    .hero-desc {
+      font-size: clamp(16px, 2vw, 19px); color: rgba(255,255,255,0.8);
+      line-height: 1.7; max-width: 520px; margin-bottom: 36px;
+      animation: fadeUp 0.6s ease 0.4s both;
+    }
+    .hero-buttons { display: flex; gap: 16; flex-wrap: wrap; animation: fadeUp 0.6s ease 0.5s both; }
+    .btn-primary {
+      background: var(--gold); color: var(--forest); border: none; padding: 16px 36px;
+      border-radius: 32px; font-size: 15px; font-weight: 700; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; letter-spacing: 0.5px; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,168,67,0.4); }
+    .btn-outline {
+      background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3);
+      padding: 16px 36px; border-radius: 32px; font-size: 15px; font-weight: 500;
+      cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+    .hero-right {
+      flex: 0 0 380px; display: flex; flex-direction: column; align-items: center; gap: 20;
+      animation: fadeUp 0.8s ease 0.6s both;
+    }
+    .hero-shield {
+      width: 200px; height: 220px; border-radius: 16px 16px 16px 60px;
+      background: linear-gradient(180deg, rgba(212,168,67,0.15) 0%, rgba(212,168,67,0.05) 100%);
+      border: 2px solid rgba(212,168,67,0.3);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+    }
+    .hero-shield-star { font-size: 48px; margin-bottom: 8px; }
+    .hero-shield-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--gold); text-align: center; line-height: 1.2; }
+    .hero-shield-motto { font-size: 10px; color: rgba(255,255,255,0.6); letter-spacing: 2px; text-transform: uppercase; margin-top: 8px; }
+    .hero-pillars { display: flex; gap: 12; }
+    .hero-pillar {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 14px 16px; text-align: center; width: 110px;
+    }
+    .hero-pillar-icon { font-size: 24px; margin-bottom: 4px; }
+    .hero-pillar-label { font-size: 11px; color: rgba(255,255,255,0.8); font-weight: 500; }
+    .hero-wave { position: absolute; bottom: -1px; left: 0; width: 100%; }
+
+    /* ─── Stats Bar ─── */
+    .stats-bar {
+      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-deep) 100%);
+      padding: 48px 24px;
+    }
+    .stats-grid {
+      max-width: 1000px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 40;
+    }
+    .stat { text-align: center; }
+    .stat-number {
+      font-family: 'Playfair Display', serif; font-size: clamp(36px, 5vw, 52px);
+      font-weight: 700; color: var(--gold); line-height: 1;
+    }
+    .stat-label {
+      font-size: 13px; color: rgba(255,255,255,0.8); margin-top: 8px;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+
+    /* ─── Section Title ─── */
+    .section-title { text-align: center; margin-bottom: 56px; }
+    .section-eyebrow {
+      font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .section-title h2 {
+      font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700; color: var(--forest); line-height: 1.2;
+    }
+    .section-title.light h2 { color: #fff; }
+    .section-subtitle {
+      font-size: 17px; color: var(--muted); max-width: 640px; margin: 16px auto 0; line-height: 1.65;
+    }
+    .section-title.light .section-subtitle { color: rgba(255,255,255,0.8); }
+
+    /* ─── About ─── */
+    .about { padding: var(--section-padding); background: var(--cream); }
+    .about-inner { max-width: var(--max-width); margin: 0 auto; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48; align-items: center; margin-bottom: 80px; }
+    .about-quote-box {
+      background: linear-gradient(135deg, var(--forest), var(--forest-deep));
+      border-radius: 20px; padding: 48px; color: #fff; position: relative; overflow: hidden;
+    }
+    .about-quote-glow {
+      position: absolute; top: -30px; right: -30px; width: 120px; height: 120px;
+      border-radius: 50%; background: rgba(212,168,67,0.1);
+    }
+    .about-quote-mark { font-family: 'Playfair Display', serif; font-size: 72px; font-weight: 800; color: var(--gold); line-height: 1; margin-bottom: 12px; position: relative; }
+    .about-quote-text { font-family: 'Playfair Display', serif; font-size: 22px; font-style: italic; line-height: 1.6; margin-bottom: 20px; position: relative; }
+    .about-quote-attr { font-size: 13px; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; position: relative; }
+    .about-text p { font-size: 16px; line-height: 1.8; margin-bottom: 24px; }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 8; }
+    .about-tag {
+      background: var(--gold-light); color: var(--forest); padding: 8px 18px;
+      border-radius: 20px; font-size: 13px; font-weight: 600;
+    }
+
+    /* ─── Values ─── */
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24; }
+    .value-card {
+      background: #fff; border-radius: 16px; padding: 36px 28px; text-align: center;
+      box-shadow: 0 2px 24px rgba(0,90,60,0.06); border: 1px solid rgba(0,90,60,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .value-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,90,60,0.12); }
+    .value-card-icon { font-size: 40px; margin-bottom: 16px; }
+    .value-card h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--forest); margin-bottom: 10px; font-weight: 700; }
+    .value-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* ─── Programmes ─── */
+    .programmes { padding: var(--section-padding); background: var(--light); }
+    .programmes-inner { max-width: var(--max-width); margin: 0 auto; }
+    .programmes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24; }
+    .programme-card {
+      background: #fff; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.05); border: 1px solid rgba(0,90,60,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .programme-card:hover { transform: translateY(-4px); box-shadow: 0 10px 36px rgba(0,0,0,0.08); }
+    .programme-card-accent { height: 6px; }
+    .programme-card-body { padding: 28px 24px; }
+    .programme-card-icon { font-size: 36px; margin-bottom: 12px; }
+    .programme-card h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--forest); margin-bottom: 16px; font-weight: 700; }
+    .programme-card li {
+      font-size: 14px; padding: 6px 0; border-bottom: 1px solid #f0f0f0;
+      display: flex; align-items: center; gap: 8;
+    }
+    .programme-card li:last-child { border-bottom: none; }
+    .programme-card li::before { content: '◆'; color: var(--gold); font-size: 8px; }
+    .programmes-banner {
+      margin-top: 56px; background: linear-gradient(135deg, var(--forest), var(--forest-deep));
+      border-radius: 20px; padding: 40px 48px; display: flex; align-items: center; gap: 32; flex-wrap: wrap;
+    }
+    .programmes-banner-text { flex: 1; min-width: 280px; }
+    .programmes-banner h3 { font-family: 'Playfair Display', serif; font-size: 26px; color: #fff; margin-bottom: 12px; }
+    .programmes-banner p { font-size: 15px; color: rgba(255,255,255,0.8); line-height: 1.7; }
+
+    /* ─── Endowment ─── */
+    .endowment { padding: var(--section-padding); background: linear-gradient(175deg, var(--cream) 0%, var(--gold-light) 100%); }
+    .endowment-inner { max-width: var(--max-width); margin: 0 auto; }
+    .endowment-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40; }
+    .endowment-main {
+      background: #fff; border-radius: 20px; padding: 40px; box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+      border: 2px solid var(--gold);
+    }
+    .endowment-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .endowment-main h3 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--forest); margin-bottom: 16px; line-height: 1.3; }
+    .endowment-main > p { font-size: 15px; line-height: 1.7; margin-bottom: 20px; }
+    .endowment-milestones { display: flex; flex-direction: column; gap: 12px; }
+    .milestone {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 12px 16px; background: var(--light); border-radius: 12px;
+    }
+    .milestone-badge {
+      background: var(--forest); color: #fff; padding: 4px 10px; border-radius: 8px;
+      font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .milestone-text { font-size: 14px; }
+    .endowment-cards { display: flex; flex-direction: column; gap: 20px; }
+    .endowment-card {
+      background: #fff; border-radius: 16px; padding: 24px 28px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+      display: flex; gap: 16px; align-items: flex-start;
+      transition: transform 0.2s;
+    }
+    .endowment-card:hover { transform: translateX(4px); }
+    .endowment-card-icon {
+      font-size: 28px; width: 48px; height: 48px; display: flex; align-items: center;
+      justify-content: center; background: var(--gold-light); border-radius: 12px; flex-shrink: 0;
+    }
+    .endowment-card h4 { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--forest); margin-bottom: 6px; font-weight: 700; }
+    .endowment-card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
+    /* ─── Admissions ─── */
+    .admissions { padding: var(--section-padding); background: #fff; }
+    .admissions-inner { max-width: 900px; margin: 0 auto; }
+    .admissions-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24; margin-bottom: 48px; }
+    .step-card {
+      text-align: center; padding: 36px 24px; background: var(--light);
+      border-radius: 16px; border: 1px solid rgba(0,90,60,0.08);
+      transition: transform 0.3s;
+    }
+    .step-card:hover { transform: translateY(-4px); }
+    .step-number { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 800; color: var(--gold); margin-bottom: 12px; }
+    .step-card h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--forest); margin-bottom: 10px; }
+    .step-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .admissions-cta {
+      background: linear-gradient(135deg, var(--forest), var(--forest-deep));
+      border-radius: 24px; padding: 56px 48px; text-align: center;
+    }
+    .admissions-cta h3 { font-family: 'Playfair Display', serif; font-size: 32px; color: #fff; margin-bottom: 16px; }
+    .admissions-cta p { font-size: 17px; color: rgba(255,255,255,0.8); max-width: 500px; margin: 0 auto 32px; line-height: 1.6; }
+    .admissions-cta-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .btn-outline-white {
+      background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.4);
+      padding: 16px 40px; border-radius: 32px; font-size: 15px; font-weight: 500;
+      cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.1); }
+
+    /* ─── Contact ─── */
+    .contact { padding: var(--section-padding); background: var(--sand); }
+    .contact-inner { max-width: 900px; margin: 0 auto; }
+    .contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24; }
+    .contact-card {
+      background: #fff; border-radius: 16px; padding: 32px 24px; text-align: center;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.04); transition: transform 0.3s;
+    }
+    .contact-card:hover { transform: translateY(-4px); }
+    .contact-card-icon { font-size: 36px; margin-bottom: 12px; }
+    .contact-card h3 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--forest); margin-bottom: 10px; }
+    .contact-card p { font-size: 14px; color: var(--muted); line-height: 1.6; white-space: pre-line; }
+
+    /* ─── Footer ─── */
+    .footer {
+      background: linear-gradient(180deg, var(--forest) 0%, #001A10 100%);
+      padding: 64px 24px 32px; color: #fff;
+    }
+    .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40; margin-bottom: 48px; }
+    .footer-brand { display: flex; align-items: center; gap: 12; margin-bottom: 16px; }
+    .footer-brand-icon {
+      width: 40px; height: 40px; border-radius: 50%; background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-weight: 700; font-size: 16px; color: var(--forest);
+    }
+    .footer-brand-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 16px; }
+    .footer-desc { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.7; max-width: 320px; }
+    .footer-motto { margin-top: 16px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--gold); }
+    .footer-col-title {
+      font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px;
+    }
+    .footer-col a, .footer-col span {
+      display: block; font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 10px;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16;
+    }
+    .footer-bottom span { font-size: 13px; color: rgba(255,255,255,0.4); }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 900px) {
+      .programmes-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-mobile-toggle { display: block; }
+      .hero-inner { flex-direction: column; text-align: center; }
+      .hero-content { align-items: center; display: flex; flex-direction: column; }
+      .hero-desc { text-align: center; }
+      .hero-right { flex: auto; }
+      .hero-buttons { justify-content: center; }
+      .about-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+      .programmes-grid { grid-template-columns: 1fr; }
+      .endowment-grid { grid-template-columns: 1fr; }
+      .admissions-steps { grid-template-columns: 1fr; }
+      .contact-cards { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+      .footer-grid { grid-template-columns: 1fr; text-align: center; }
+      .footer-desc { max-width: none; }
+      .programmes-banner { flex-direction: column; text-align: center; padding: 32px 24px; }
+      .admissions-cta { padding: 40px 24px; }
+      .hero-pillars { flex-wrap: wrap; justify-content: center; }
+    }
+    @media (max-width: 480px) {
+      .hero-buttons { flex-direction: column; align-items: center; width: 100%; }
+      .btn-primary, .btn-outline { width: 100%; text-align: center; }
+      .admissions-cta-buttons { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════ NAVIGATION ═══════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#home">
+        <div class="nav-brand-icon">AS</div>
+        <div class="nav-brand-text">
+          <h2>Arise &amp; Shine</h2>
+          <span>School</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#programmes">Programmes</a>
+        <a href="#endowment">Endowment</a>
+        <a href="#admissions">Admissions</a>
+        <a href="#contact">Contact</a>
+        <a href="#admissions" class="nav-cta">Enrol Now</a>
+      </div>
+      <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Toggle menu">☰</button>
+    </div>
+    <div class="nav-mobile-menu" id="mobileMenu">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#programmes">Programmes</a>
+      <a href="#endowment">Endowment</a>
+      <a href="#admissions">Admissions</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ═══════ HERO ═══════ -->
+  <section class="hero" id="home">
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+    <div class="hero-stars" id="heroStars"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">✦ Est. 2000 · Taifa, Accra, Ghana</div>
+        <h1>Building the Next<br>Generation of <em>Leaders</em><br>in Africa</h1>
+        <p class="hero-desc">From Pre-K through Junior High, we nurture entrepreneurial thinkers, empathetic citizens, and globally-minded problem solvers who dare to be different.</p>
+        <div class="hero-buttons">
+          <a href="#admissions" class="btn-primary">Begin Your Child's Journey →</a>
+          <a href="#about" class="btn-outline">Discover Our Story</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-shield">
+          <div class="hero-shield-star">✦</div>
+          <div class="hero-shield-name">Arise &amp;<br>Shine</div>
+          <div class="hero-shield-motto">In Thy Light</div>
+        </div>
+        <div class="hero-pillars">
+          <div class="hero-pillar"><div class="hero-pillar-icon">🚀</div><div class="hero-pillar-label">Entrepreneurial</div></div>
+          <div class="hero-pillar"><div class="hero-pillar-icon">💛</div><div class="hero-pillar-label">Empathy</div></div>
+          <div class="hero-pillar"><div class="hero-pillar-icon">🌍</div><div class="hero-pillar-label">Global</div></div>
+        </div>
+      </div>
+    </div>
+    <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C360,80 720,0 1440,40 L1440,80 L0,80 Z" fill="#FFF9F0"/></svg>
+  </section>
+
+  <!-- ═══════ STATS BAR ═══════ -->
+  <section class="stats-bar">
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-number">25+</div><div class="stat-label">Years of Excellence</div></div>
+      <div class="stat"><div class="stat-number">Pre-K</div><div class="stat-label">to JHS 3</div></div>
+      <div class="stat"><div class="stat-number">6</div><div class="stat-label">Core Values</div></div>
+      <div class="stat"><div class="stat-number">1st</div><div class="stat-label">Private Endowment</div></div>
+    </div>
+  </section>
+
+  <!-- ═══════ ABOUT ═══════ -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div class="section-title">
+        <div class="section-eyebrow">Who We Are</div>
+        <h2>Transforming Basic Education in Africa</h2>
+        <p class="section-subtitle">For over two decades, Arise and Shine School has nurtured young minds in Taifa, Accra. Now, we're redefining what a basic school can achieve.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-quote-box animate">
+          <div class="about-quote-glow"></div>
+          <div class="about-quote-mark">"</div>
+          <p class="about-quote-text">We don't just teach children to pass exams. We teach them to think, to lead, to solve problems, and to change the world.</p>
+          <div class="about-quote-attr">Our Philosophy</div>
+        </div>
+        <div class="about-text animate animate-delay-2">
+          <p>At Arise and Shine School, education is not about memorising facts and regurgitating them on exam day. Our students <strong>interact</strong> with information. They question it, challenge it, and apply it to real problems in their communities and beyond.</p>
+          <p>Every child who walks through our gates is a future leader. Our job is to equip them with the entrepreneurial mindset, the empathy, and the global perspective they need to lead Africa — and the world — into a brighter future.</p>
+          <div class="about-tags">
+            <span class="about-tag">Dare to Be Different</span>
+            <span class="about-tag">Strong Values</span>
+            <span class="about-tag">Problem Solvers</span>
+            <span class="about-tag">Passionate Leaders</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Values -->
+      <div class="section-title">
+        <div class="section-eyebrow">Our Foundation</div>
+        <h2>Three Pillars of Leadership</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card animate">
+          <div class="value-card-icon">🚀</div>
+          <h3>Entrepreneurial Mindset</h3>
+          <p>Our students learn to spot opportunities, take initiative, and create value. They build, innovate, and lead with confidence from a young age.</p>
+        </div>
+        <div class="value-card animate animate-delay-1">
+          <div class="value-card-icon">💛</div>
+          <h3>Empathy</h3>
+          <p>True leaders understand people. Our students are trained to listen deeply, collaborate selflessly, and serve their communities with compassion.</p>
+        </div>
+        <div class="value-card animate animate-delay-2">
+          <div class="value-card-icon">🌍</div>
+          <h3>Global Mindset</h3>
+          <p>In a connected world, our students think beyond borders. They are prepared to compete, contribute, and lead on the international stage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ PROGRAMMES ═══════ -->
+  <section class="programmes" id="programmes">
+    <div class="programmes-inner">
+      <div class="section-title">
+        <div class="section-eyebrow">What We Offer</div>
+        <h2>A Curriculum Built for the Future</h2>
+        <p class="section-subtitle">Our programmes go beyond textbooks. We combine academic rigour with hands-on, real-world experiences that prepare students for life, not just exams.</p>
+      </div>
+
+      <div class="programmes-grid">
+        <div class="programme-card animate">
+          <div class="programme-card-accent" style="background:var(--forest)"></div>
+          <div class="programme-card-body">
+            <div class="programme-card-icon">📚</div>
+            <h3>Core Academics</h3>
+            <ul>
+              <li>Mathematics &amp; Sciences</li>
+              <li>English &amp; French Language</li>
+              <li>Social Studies &amp; ICT</li>
+              <li>Project-Based Learning</li>
+              <li>Socratic Inquiry Method</li>
+            </ul>
+          </div>
+        </div>
+        <div class="programme-card animate animate-delay-1">
+          <div class="programme-card-accent" style="background:var(--gold)"></div>
+          <div class="programme-card-body">
+            <div class="programme-card-icon">🏢</div>
+            <h3>Mandatory Internship</h3>
+            <ul>
+              <li>Final-year JHS 3 students</li>
+              <li>Financial services placements</li>
+              <li>Hospitality &amp; restaurant sector</li>
+              <li>Industry mentor supervision</li>
+              <li>Professional skills development</li>
+            </ul>
+          </div>
+        </div>
+        <div class="programme-card animate animate-delay-2">
+          <div class="programme-card-accent" style="background:var(--emerald)"></div>
+          <div class="programme-card-body">
+            <div class="programme-card-icon">🎯</div>
+            <h3>Capstone Project</h3>
+            <ul>
+              <li>Solve a real problem in Ghana</li>
+              <li>Research &amp; critical analysis</li>
+              <li>Public presentation to panel</li>
+              <li>Community-oriented solutions</li>
+              <li>Portfolio for future schools</li>
+            </ul>
+          </div>
+        </div>
+        <div class="programme-card animate animate-delay-3">
+          <div class="programme-card-accent" style="background:#E65100"></div>
+          <div class="programme-card-body">
+            <div class="programme-card-icon">⚙️</div>
+            <h3>STEM &amp; Maker Lab</h3>
+            <ul>
+              <li>3D Printing &amp; Prototyping</li>
+              <li>Laser Cutting &amp; Fabrication</li>
+              <li>Game Development &amp; Coding</li>
+              <li>Design Thinking Projects</li>
+              <li>Digital Fabrication Skills</li>
+            </ul>
+          </div>
+        </div>
+        <div class="programme-card animate animate-delay-4">
+          <div class="programme-card-accent" style="background:#7B1FA2"></div>
+          <div class="programme-card-body">
+            <div class="programme-card-icon">🎨</div>
+            <h3>Creative Arts</h3>
+            <ul>
+              <li>Embroidery &amp; Textile Arts</li>
+              <li>Casting &amp; Sculpture</li>
+              <li>Painting &amp; Mixed Media</li>
+              <li>Graphic Design Basics</li>
+              <li>Arts &amp; Crafts Workshop</li>
+            </ul>
+          </div>
+        </div>
+        <div class="programme-card animate animate-delay-5">
+          <div class="programme-card-accent" style="background:#1565C0"></div>
+          <div class="programme-card-body">
+            <div class="programme-card-icon">⚽</div>
+            <h3>Sports &amp; Music</h3>
+            <ul>
+              <li>Football, Basketball &amp; Athletics</li>
+              <li>Swimming Programme</li>
+              <li>Vocal &amp; Instrumental Music</li>
+              <li>Ghanaian Musical Traditions</li>
+              <li>Public Presentations &amp; Debate</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="programmes-banner animate">
+        <div class="programmes-banner-text">
+          <h3>The Arise &amp; Shine Difference</h3>
+          <p>No other basic school in Ghana mandates real-world internships, capstone projects, and a full STEM maker lab. Our students graduate with a portfolio of experiences that sets them apart from every other school leaver in the country.</p>
+        </div>
+        <a href="#admissions" class="btn-primary" style="white-space:nowrap">Enrol Your Child →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ ENDOWMENT ═══════ -->
+  <section class="endowment" id="endowment">
+    <div class="endowment-inner">
+      <div class="section-title">
+        <div class="section-eyebrow">Social Responsibility</div>
+        <h2>The Arise &amp; Shine Endowment Fund</h2>
+        <p class="section-subtitle">The first private endowment fund for a basic school in Ghana. We're expanding access to quality education for the children who need it most.</p>
+      </div>
+
+      <div class="endowment-grid">
+        <div class="endowment-main animate">
+          <div class="endowment-eyebrow">Our Promise</div>
+          <h3>Full Tuition &amp; Living Expenses Waived</h3>
+          <p>The endowment fund provides fully funded scholarships for academically talented children from remote and underserved communities across Ghana and Africa. These scholars live and learn alongside fee-paying students, receiving the same transformative education.</p>
+          <div class="endowment-milestones">
+            <div class="milestone">
+              <span class="milestone-badge">Year 1–2</span>
+              <span class="milestone-text">10 full scholarships from Northern Ghana</span>
+            </div>
+            <div class="milestone">
+              <span class="milestone-badge">Year 3–5</span>
+              <span class="milestone-text">30 scholarships, including Francophone West Africa</span>
+            </div>
+            <div class="milestone">
+              <span class="milestone-badge">Year 5+</span>
+              <span class="milestone-text">50+ annual scholars from across the continent</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="endowment-cards animate animate-delay-2">
+          <div class="endowment-card">
+            <div class="endowment-card-icon">🏛️</div>
+            <div>
+              <h4>Independent Trust</h4>
+              <p>Governed by a professional board of trustees from education, finance, and law, ensuring transparency and accountability.</p>
+            </div>
+          </div>
+          <div class="endowment-card">
+            <div class="endowment-card-icon">📊</div>
+            <div>
+              <h4>Sustainable Model</h4>
+              <p>Investment returns fund ongoing scholarships without depleting the capital base. Annual audited reports published for all stakeholders.</p>
+            </div>
+          </div>
+          <div class="endowment-card">
+            <div class="endowment-card-icon">🤝</div>
+            <div>
+              <h4>How to Support</h4>
+              <p>Corporate sponsorships, individual donations, and alumni giving all contribute. 5% of school net profits are allocated annually.</p>
+            </div>
+          </div>
+          <div class="endowment-card">
+            <div class="endowment-card-icon">🌍</div>
+            <div>
+              <h4>Pan-African Vision</h4>
+              <p>Starting in Ghana and expanding across West Africa, the endowment aims to bring quality education to children who would never otherwise have access.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ ADMISSIONS ═══════ -->
+  <section class="admissions" id="admissions">
+    <div class="admissions-inner">
+      <div class="section-title">
+        <div class="section-eyebrow">Join Our Family</div>
+        <h2>Admissions</h2>
+        <p class="section-subtitle">We welcome applications for Pre-Kindergarten through JHS 3. Give your child the education that builds leaders.</p>
+      </div>
+
+      <div class="admissions-steps">
+        <div class="step-card animate">
+          <div class="step-number">01</div>
+          <h3>Enquire</h3>
+          <p>Contact us or visit our campus for a tour. Experience the Arise &amp; Shine difference firsthand.</p>
+        </div>
+        <div class="step-card animate animate-delay-1">
+          <div class="step-number">02</div>
+          <h3>Apply</h3>
+          <p>Complete the application form and submit required documents. We assess each child holistically.</p>
+        </div>
+        <div class="step-card animate animate-delay-2">
+          <div class="step-number">03</div>
+          <h3>Enrol</h3>
+          <p>Receive your admission letter, complete enrollment, and begin the journey of a lifetime.</p>
+        </div>
+      </div>
+
+      <div class="admissions-cta animate">
+        <h3>Ready to Enrol?</h3>
+        <p>Schedule a campus visit or begin your application today. Spaces are limited — secure your child's place in the next generation of African leaders.</p>
+        <div class="admissions-cta-buttons">
+          <a href="#contact" class="btn-primary">Schedule a Visit</a>
+          <a href="#contact" class="btn-outline-white">Download Brochure</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ CONTACT ═══════ -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div class="section-title">
+        <div class="section-eyebrow">Get in Touch</div>
+        <h2>Contact Us</h2>
+        <p class="section-subtitle">We'd love to hear from you. Visit our campus, call us, or send a message.</p>
+      </div>
+
+      <div class="contact-cards">
+        <div class="contact-card animate">
+          <div class="contact-card-icon">📍</div>
+          <h3>Visit Us</h3>
+          <p>Taifa, Accra
+Greater Accra Region, Ghana</p>
+        </div>
+        <div class="contact-card animate animate-delay-1">
+          <div class="contact-card-icon">📞</div>
+          <h3>Call Us</h3>
+          <p>Mon – Fri: 7:30 AM – 4:00 PM
++233 XX XXX XXXX</p>
+        </div>
+        <div class="contact-card animate animate-delay-2">
+          <div class="contact-card-icon">✉️</div>
+          <h3>Email Us</h3>
+          <p>admissions@ariseandshine.edu.gh
+info@ariseandshine.edu.gh</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <div class="footer-brand-icon">AS</div>
+            <div class="footer-brand-name">Arise &amp; Shine School</div>
+          </div>
+          <p class="footer-desc">Building the next generation of leaders in Africa for the world. Pre-K through JHS 3 in Taifa, Accra.</p>
+          <div class="footer-motto">"In Thy Light Shall We See Light"</div>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Quick Links</div>
+          <a href="#about">About Us</a>
+          <a href="#programmes">Programmes</a>
+          <a href="#admissions">Admissions</a>
+          <a href="#endowment">Endowment Fund</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Programmes</div>
+          <a href="#programmes">Core Academics</a>
+          <a href="#programmes">Internship Programme</a>
+          <a href="#programmes">STEM &amp; Maker Lab</a>
+          <a href="#programmes">Creative Arts</a>
+          <a href="#programmes">Sports &amp; Music</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Connect</div>
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">Twitter / X</a>
+          <a href="#">YouTube</a>
+          <a href="#">LinkedIn</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Arise and Shine School. All rights reserved.</span>
+        <span>Taifa, Accra, Ghana · Est. 2000</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════ JAVASCRIPT ═══════ -->
+  <script>
+    // ─── Mobile Menu ───
+    const toggle = document.getElementById('mobileToggle');
+    const menu = document.getElementById('mobileMenu');
+    toggle.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      toggle.textContent = isOpen ? '✕' : '☰';
+    });
+    menu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        menu.classList.remove('open');
+        toggle.textContent = '☰';
+      });
+    });
+
+    // ─── Navbar Scroll ───
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // ─── Active Section Highlight ───
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+    const observerNav = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { threshold: 0.3 });
+    sections.forEach(s => observerNav.observe(s));
+
+    // ─── Scroll Animations ───
+    const animEls = document.querySelectorAll('.animate');
+    const observerAnim = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observerAnim.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    animEls.forEach(el => observerAnim.observe(el));
+
+    // ─── Hero Stars ───
+    const starsContainer = document.getElementById('heroStars');
+    for (let i = 0; i < 15; i++) {
+      const star = document.createElement('div');
+      star.className = 'hero-star';
+      star.style.top = (10 + Math.random() * 80) + '%';
+      star.style.left = (5 + Math.random() * 90) + '%';
+      star.style.animationDelay = (0.5 + i * 0.15) + 's';
+      star.style.width = (2 + Math.random() * 3) + 'px';
+      star.style.height = star.style.width;
+      starsContainer.appendChild(star);
+    }
+  </script>
+</body>
+</html>
